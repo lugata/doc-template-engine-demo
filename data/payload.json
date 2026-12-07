@@ -1,0 +1,68 @@
+{
+  "scalars": {
+    "no_dokumen": "INV/2026/12/001",
+    "tanggal": "06 Desember 2026",
+    "perusahaan": "PT Nusantara Teknologi & Solusi",
+    "pelanggan": "CV Maju Jaya, Jakarta",
+    "catatan": "Pembayaran maksimal 14 hari kerja."
+  },
+  "groups": {
+    "items": [
+      {
+        "no": "1",
+        "nama": "Lisensi Doc Engine Pro & Support",
+        "qty": "2",
+        "harga": "1500000",
+        "subtotal": "3000000"
+      },
+      {
+        "no": "2",
+        "nama": "Modul Konversi PDF, Batch & CLI",
+        "qty": "5",
+        "harga": "350000",
+        "subtotal": "1750000"
+      },
+      {
+        "no": "3",
+        "nama": "Implementasi & Pelatihan Tim",
+        "qty": "1",
+        "harga": "2500000",
+        "subtotal": "2500000"
+      }
+    ],
+    "cabang": [
+      {
+        "nama": "Cabang Jakarta Pusat",
+        "kota": "DKI Jakarta",
+        "produk": [
+          {
+            "kode": "PRD-01",
+            "nama": "Template Server & API",
+            "stok": "12"
+          },
+          {
+            "kode": "PRD-02",
+            "nama": "PDF Renderer Pure-Rust",
+            "stok": "8"
+          }
+        ]
+      },
+      {
+        "nama": "Cabang Surabaya Timur",
+        "kota": "Jawa Timur",
+        "produk": [
+          {
+            "kode": "PRD-03",
+            "nama": "Spreadsheet Formula Engine",
+            "stok": "15"
+          },
+          {
+            "kode": "PRD-04",
+            "nama": "DOCX Merger & TOC Sync",
+            "stok": "5"
+          }
+        ]
+      }
+    ]
+  }
+}

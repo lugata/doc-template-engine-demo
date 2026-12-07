@@ -1,0 +1,13 @@
+==================================================
+${perusahaan}
+==================================================
+No. Dokumen : ${no_dokumen}
+Tanggal     : ${tanggal}
+Pelanggan   : ${pelanggan}
+
+Rincian Item:
+$Mulai_Ulang{items}
+- [${no}] ${nama} (Qty: ${qty} x Rp ${harga}) = Rp ${subtotal}
+$Akhir_Ulang
+
+Catatan: ${catatan}

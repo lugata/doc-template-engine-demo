@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<laporan dokumen="${no_dokumen}" perusahaan="${perusahaan}" tanggal="${tanggal}">
+  <pelanggan>${pelanggan}</pelanggan>
+  <daftar_cabang>
+<!-- $Ulang_Grup{cabang} -->
+    <cabang nama="${nama}" kota="${kota}">
+<!-- $Ulang_Grup{produk} -->
+      <produk kode="${kode}" stok="${stok}">${nama}</produk>
+<!-- $Akhir_Ulang -->
+    </cabang>
+<!-- $Akhir_Ulang -->
+  </daftar_cabang>
+  <catatan>${catatan}</catatan>
+</laporan>

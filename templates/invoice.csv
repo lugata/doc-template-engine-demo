@@ -1,0 +1,7 @@
+Dokumen,${no_dokumen}
+Perusahaan,${perusahaan}
+Pelanggan,${pelanggan}
+Tanggal,${tanggal}
+
+No,Nama Item,Qty,Harga,Subtotal
+$Ulang_Grup{items.no},$Ulang_Grup{items.nama},$Ulang_Grup{items.qty},$Ulang_Grup{items.harga},$Ulang_Grup{items.subtotal}

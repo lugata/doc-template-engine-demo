@@ -1,0 +1,529 @@
+{
+  "info": {
+    "_postman_id": "d8e4b5a2-7c9f-4e11-9a3b-10c4d7e8a901",
+    "name": "Doc Template Engine Live Playground (Proa)",
+    "description": "Koleksi Postman v2.1 siap pakai untuk Doc Template Engine Live Playground (Proa). Jalankan request 02 (/api/presets) dan 03a/03b/03c terlebih dahulu agar seluruh variabel template & Base64 terisi otomatis, atau langsung jalankan request 04/05/06 dengan nilai default.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000",
+      "type": "string"
+    },
+    {
+      "key": "payloadJsonStr",
+      "value": "\"{\\\"scalars\\\":{\\\"no_dokumen\\\":\\\"INV/2026/12/001\\\",\\\"tanggal\\\":\\\"06 Desember 2026\\\",\\\"perusahaan\\\":\\\"PT Nusantara Teknologi & Solusi\\\",\\\"pelanggan\\\":\\\"CV Maju Jaya, Jakarta\\\",\\\"catatan\\\":\\\"Pembayaran maksimal 14 hari kerja.\\\"},\\\"groups\\\":{\\\"items\\\":[{\\\"no\\\":\\\"1\\\",\\\"nama\\\":\\\"Lisensi Doc Engine Pro & Support\\\",\\\"qty\\\":\\\"2\\\",\\\"harga\\\":\\\"1500000\\\",\\\"subtotal\\\":\\\"3000000\\\"},{\\\"no\\\":\\\"2\\\",\\\"nama\\\":\\\"Modul Konversi PDF, Batch & CLI\\\",\\\"qty\\\":\\\"5\\\",\\\"harga\\\":\\\"350000\\\",\\\"subtotal\\\":\\\"1750000\\\"}],\\\"cabang\\\":[{\\\"nama\\\":\\\"Cabang Jakarta Pusat\\\",\\\"kota\\\":\\\"DKI Jakarta\\\",\\\"produk\\\":[{\\\"kode\\\":\\\"PRD-01\\\",\\\"nama\\\":\\\"Template Server & API\\\",\\\"stok\\\":\\\"12\\\"}]}]}}\"",
+      "type": "string"
+    },
+    {
+      "key": "docxXmlStr",
+      "value": "\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?>\\n<w:document xmlns:w=\\\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\\\" xmlns:r=\\\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\\\">\\n  <w:body>\\n    <w:p><w:pPr><w:pStyle w:val=\\\"Heading1\\\"/></w:pPr><w:r><w:t>Rincian Transaksi ${no_dokumen}</w:t></w:r></w:p>\\n    <w:p><w:r><w:t>Kepada: ${pelanggan}</w:t></w:r></w:p>\\n    <w:tbl>\\n      <w:tblPr><w:tblW w:w=\\\"9000\\\" w:type=\\\"dxa\\\"/><w:tblBorders><w:top w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"CCCCCC\\\"/><w:left w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"CCCCCC\\\"/><w:bottom w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"CCCCCC\\\"/><w:right w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"CCCCCC\\\"/><w:insideH w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"CCCCCC\\\"/><w:insideV w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"CCCCCC\\\"/></w:tblBorders></w:tblPr>\\n      <w:tblGrid><w:gridCol w:w=\\\"700\\\"/><w:gridCol w:w=\\\"3800\\\"/><w:gridCol w:w=\\\"900\\\"/><w:gridCol w:w=\\\"1800\\\"/><w:gridCol w:w=\\\"1800\\\"/></w:tblGrid>\\n      <w:tr><w:tc><w:p><w:r><w:rPr><w:b/></w:rPr><w:t>No</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Item</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Qty</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Harga</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Subtotal</w:t></w:r></w:p></w:tc></w:tr>\\n      <w:tr><w:tc><w:p><w:r><w:t>$Ulang_Grup{items.no}</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>$Ulang_Grup{items.nama}</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>$Ulang_Grup{items.qty}</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>$Ulang_Grup{items.harga}</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>$Ulang_Grup{items.subtotal}</w:t></w:r></w:p></w:tc></w:tr>\\n    </w:tbl>\\n    <w:p><w:r><w:t>Catatan: ${catatan}</w:t></w:r></w:p>\\n    <w:sectPr><w:pgSz w:w=\\\"11906\\\" w:h=\\\"16838\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440\\\" w:bottom=\\\"1440\\\" w:left=\\\"1440\\\" w:header=\\\"708\\\" w:footer=\\\"708\\\" w:gutter=\\\"0\\\"/></w:sectPr>\\n  </w:body>\\n</w:document>\"",
+      "type": "string"
+    },
+    {
+      "key": "coverXmlStr",
+      "value": "\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?>\\n<w:document xmlns:w=\\\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\\\" xmlns:r=\\\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\\\">\\n  <w:body>\\n    <w:p><w:pPr><w:jc w:val=\\\"center\\\"/></w:pPr><w:r><w:t>${Gambar[logo, 18x18]}</w:t></w:r></w:p>\\n    <w:p><w:pPr><w:pStyle w:val=\\\"Heading1\\\"/><w:jc w:val=\\\"center\\\"/></w:pPr><w:r><w:t>LAPORAN &amp; INVOICE</w:t></w:r></w:p>\\n    <w:p><w:pPr><w:jc w:val=\\\"center\\\"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>${perusahaan}</w:t></w:r></w:p>\\n    <w:p><w:r><w:t>Nomor: ${no_dokumen}</w:t></w:r></w:p>\\n    <w:p><w:r><w:t>Tanggal: ${tanggal}</w:t></w:r></w:p>\\n    <w:p><w:r><w:t>Pelanggan: ${pelanggan}</w:t></w:r></w:p>\\n    <w:sectPr><w:pgSz w:w=\\\"11906\\\" w:h=\\\"16838\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1440\\\" w:bottom=\\\"1440\\\" w:left=\\\"1440\\\" w:header=\\\"708\\\" w:footer=\\\"708\\\" w:gutter=\\\"0\\\"/></w:sectPr>\\n  </w:body>\\n</w:document>\"",
+      "type": "string"
+    },
+    {
+      "key": "xlsxXmlStr",
+      "value": "\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?>\\n<worksheet xmlns=\\\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\\\">\\n  <cols><col min=\\\"1\\\" max=\\\"1\\\" width=\\\"8\\\" customWidth=\\\"1\\\"/><col min=\\\"2\\\" max=\\\"2\\\" width=\\\"36\\\" customWidth=\\\"1\\\"/><col min=\\\"3\\\" max=\\\"3\\\" width=\\\"10\\\" customWidth=\\\"1\\\"/><col min=\\\"4\\\" max=\\\"4\\\" width=\\\"16\\\" customWidth=\\\"1\\\"/><col min=\\\"5\\\" max=\\\"5\\\" width=\\\"18\\\" customWidth=\\\"1\\\"/></cols>\\n  <sheetData>\\n    <row r=\\\"1\\\"><c r=\\\"A1\\\" t=\\\"inlineStr\\\"><is><t>Invoice ${no_dokumen} - ${perusahaan}</t></is></c></row>\\n    <row r=\\\"2\\\"><c r=\\\"A2\\\" t=\\\"inlineStr\\\"><is><t>Pelanggan: ${pelanggan} | Tanggal: ${tanggal}</t></is></c></row>\\n    <row r=\\\"3\\\"><c r=\\\"A3\\\" t=\\\"inlineStr\\\"><is><t>No</t></is></c><c r=\\\"B3\\\" t=\\\"inlineStr\\\"><is><t>Nama Item</t></is></c><c r=\\\"C3\\\" t=\\\"inlineStr\\\"><is><t>Qty</t></is></c><c r=\\\"D3\\\" t=\\\"inlineStr\\\"><is><t>Harga</t></is></c><c r=\\\"E3\\\" t=\\\"inlineStr\\\"><is><t>Total</t></is></c></row>\\n    <row r=\\\"4\\\"><c r=\\\"A4\\\" t=\\\"inlineStr\\\"><is><t>$Ulang_Grup{items.no}</t></is></c><c r=\\\"B4\\\" t=\\\"inlineStr\\\"><is><t>$Ulang_Grup{items.nama}</t></is></c><c r=\\\"C4\\\" t=\\\"inlineStr\\\"><is><t>$Ulang_Grup{items.qty}</t></is></c><c r=\\\"D4\\\" t=\\\"inlineStr\\\"><is><t>$Ulang_Grup{items.harga}</t></is></c><c r=\\\"E4\\\"><f>C4*D4</f><v>0</v></c></row>\\n    <row r=\\\"5\\\"><c r=\\\"D5\\\" t=\\\"inlineStr\\\"><is><t>GRAND TOTAL</t></is></c><c r=\\\"E5\\\"><f>SUM(E4:E4)</f><v>0</v></c></row>\\n  </sheetData>\\n</worksheet>\"",
+      "type": "string"
+    },
+    {
+      "key": "txtTplStr",
+      "value": "\"${perusahaan}\\nNo: ${no_dokumen}\\n$Mulai_Ulang{items}\\n- ${no}: ${nama} = ${subtotal}\\n$Akhir_Ulang\"",
+      "type": "string"
+    },
+    {
+      "key": "sampleDocxBase64",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sampleCoverBase64",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sampleXlsxBase64",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "00. Generate Cepat (Form-Data: File + JSON) (/api/generate)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": [],
+              "description": "Pilih file template (.docx, .xlsx, .txt, .csv, .xml, .json, .html)"
+            },
+            {
+              "key": "data",
+              "value": "{\n  \"scalars\": {\n    \"no_dokumen\": \"INV/2026/12/001\",\n    \"tanggal\": \"06 Desember 2026\",\n    \"perusahaan\": \"PT Nusantara Teknologi & Solusi\",\n    \"pelanggan\": \"CV Maju Jaya, Jakarta\",\n    \"catatan\": \"Pembayaran maksimal 14 hari kerja.\"\n  },\n  \"groups\": {\n    \"items\": [\n      {\n        \"no\": \"1\",\n        \"nama\": \"Lisensi Doc Engine Pro & Support\",\n        \"qty\": \"2\",\n        \"harga\": \"1500000\",\n        \"subtotal\": \"3000000\"\n      },\n      {\n        \"no\": \"2\",\n        \"nama\": \"Modul Konversi PDF, Batch & CLI\",\n        \"qty\": \"5\",\n        \"harga\": \"350000\",\n        \"subtotal\": \"1750000\"\n      }\n    ]\n  }\n}",
+              "type": "text",
+              "description": "Tempel JSON data biasa di sini (tidak perlu escape kutip atau Base64)"
+            },
+            {
+              "key": "output",
+              "value": "pdf",
+              "type": "text",
+              "disabled": true,
+              "description": "Opsional: binary (default, .docx/.xlsx asli) atau pdf (PDF Pure-Rust)"
+            },
+            {
+              "key": "attachments",
+              "type": "file",
+              "src": [],
+              "disabled": true,
+              "description": "Opsional untuk DOCX Merge: tambahkan 1 atau lebih lampiran .docx"
+            },
+            {
+              "key": "logo",
+              "type": "file",
+              "src": [],
+              "disabled": true,
+              "description": "Opsional: unggah gambar .png/.jpg untuk token ${Gambar[logo, 18x18]}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/generate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "generate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "01. Health Check (/healthz)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/healthz",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "healthz"
+          ]
+        }
+      }
+    },
+    {
+      "name": "02. Ambil Presets & Isi Variabel Otomatis (/api/presets)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "var data = pm.response.json();",
+              "pm.collectionVariables.set('payloadJsonStr', JSON.stringify(data.payload));",
+              "pm.collectionVariables.set('docxXmlStr', JSON.stringify(data.templates.docx));",
+              "pm.collectionVariables.set('coverXmlStr', JSON.stringify(data.templates.docx_cover));",
+              "pm.collectionVariables.set('xlsxXmlStr', JSON.stringify(data.templates.xlsx));",
+              "pm.collectionVariables.set('txtTplStr', JSON.stringify(data.templates.txt));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/presets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "presets"
+          ]
+        }
+      }
+    },
+    {
+      "name": "03a. Unduh template_invoice.docx & Simpan Base64",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "var b64 = Buffer.from(pm.response.stream).toString('base64');",
+              "pm.collectionVariables.set('sampleDocxBase64', b64);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/templates/template_invoice.docx",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "templates",
+            "template_invoice.docx"
+          ]
+        }
+      }
+    },
+    {
+      "name": "03b. Unduh template_cover.docx & Simpan Base64",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "var b64 = Buffer.from(pm.response.stream).toString('base64');",
+              "pm.collectionVariables.set('sampleCoverBase64', b64);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/templates/template_cover.docx",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "templates",
+            "template_cover.docx"
+          ]
+        }
+      }
+    },
+    {
+      "name": "03c. Unduh template_invoice.xlsx & Simpan Base64",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "var b64 = Buffer.from(pm.response.stream).toString('base64');",
+              "pm.collectionVariables.set('sampleXlsxBase64', b64);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/templates/template_invoice.xlsx",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "templates",
+            "template_invoice.xlsx"
+          ]
+        }
+      }
+    },
+    {
+      "name": "04. Render DOCX ke PDF (/api/render)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"docx\",\n  \"template\": {{docxXmlStr}},\n  \"payload\": {{payloadJsonStr}},\n  \"output_kind\": \"pdf\",\n  \"include_logo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/render",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "render"
+          ]
+        }
+      }
+    },
+    {
+      "name": "05. Render XLSX ke PDF (/api/render)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"xlsx\",\n  \"template\": {{xlsxXmlStr}},\n  \"payload\": {{payloadJsonStr}},\n  \"output_kind\": \"pdf\",\n  \"include_logo\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/render",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "render"
+          ]
+        }
+      }
+    },
+    {
+      "name": "06. Render DOCX Merge (Cover + Lampiran) ke PDF (/api/render)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"docx_merge\",\n  \"template\": {{docxXmlStr}},\n  \"cover_template\": {{coverXmlStr}},\n  \"attachments\": [\n    {\n      \"label\": \"Lampiran 1\",\n      \"xml\": {{docxXmlStr}}\n    }\n  ],\n  \"payload\": {{payloadJsonStr}},\n  \"output_kind\": \"pdf\",\n  \"include_logo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/render",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "render"
+          ]
+        }
+      }
+    },
+    {
+      "name": "07. Render Upload .xlsx ke PDF (/api/render-upload)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": null,\n  \"filename\": \"template_invoice.xlsx\",\n  \"file_base64\": \"{{sampleXlsxBase64}}\",\n  \"attachments\": [],\n  \"payload\": {{payloadJsonStr}},\n  \"output_kind\": \"pdf\",\n  \"include_logo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/render-upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "render-upload"
+          ]
+        }
+      }
+    },
+    {
+      "name": "08. Render Upload DOCX Merge (Cover + Lampiran .docx) (/api/render-upload)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"docx_merge\",\n  \"filename\": \"template_cover.docx\",\n  \"file_base64\": \"{{sampleCoverBase64}}\",\n  \"attachments\": [\n    {\n      \"filename\": \"template_invoice.docx\",\n      \"file_base64\": \"{{sampleDocxBase64}}\"\n    }\n  ],\n  \"payload\": {{payloadJsonStr}},\n  \"output_kind\": \"pdf\",\n  \"include_logo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/render-upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "render-upload"
+          ]
+        }
+      }
+    },
+    {
+      "name": "09. Pratinjau PDF Template Mentah (/api/preview-template)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"docx\",\n  \"template_xml\": {{docxXmlStr}},\n  \"file_base64\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/preview-template",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "preview-template"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Ekstrak XML dari .xlsx (/api/extract-xml)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"format\": \"xlsx\",\n  \"file_base64\": \"{{sampleXlsxBase64}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/extract-xml",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "extract-xml"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Unduh Template Cover (.docx) (/api/template-download)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"docx_merge\",\n  \"part\": \"cover\",\n  \"template\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/template-download",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "template-download"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Unduh Paket Semua Template (.zip)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/templates/semua_template.zip",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "templates",
+            "semua_template.zip"
+          ]
+        }
+      }
+    }
+  ]
+}
