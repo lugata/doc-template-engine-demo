@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: doc-template-engine-demo
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /healthz
+    envVars:
+      - key: PROA_HOST
+        value: 0.0.0.0
+      - key: RUST_LOG
+        value: info

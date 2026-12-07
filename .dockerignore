@@ -1,0 +1,10 @@
+target/
+output/
+.git/
+.github/
+${workspace.path}/
+templates/
+*.pdf
+*.docx
+*.xlsx
+*.zip
