@@ -40,6 +40,27 @@ proa fmt --check
 proa lint
 ```
 
+## Deploy ke GitHub Pages (100% Gratis via WebAssembly)
+
+Live Playground dapat dijalankan penuh langsung di browser pada **GitHub Pages** tanpa backend server karena seluruh mesin `doc-template-engine` (`DOCX`, `DOCX Merge`, `XLSX`, `TXT`, `CSV`, `XML`, dan konversi PDF Pure-Rust) dikompilasi menjadi modul **WebAssembly (`wasm32-unknown-unknown`)** lewat [`wasm-playground/`](wasm-playground/) dan [`public/wasm_adapter.js`](public/wasm_adapter.js).
+
+### Langkah Deploy (2 Langkah)
+
+1. Push seluruh kode ke repositori GitHub (`main`):
+   ```powershell
+   git add .
+   git commit -m "Enable GitHub Pages WASM deployment"
+   git push origin main
+   ```
+2. Di halaman repositori GitHub Anda, buka **Settings -> Pages -> Build and deployment**, lalu ubah **Source** menjadi **GitHub Actions**.
+
+Workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) akan berjalan otomatis setiap kali ada push ke `main` untuk:
+- Mengekspor HTML SSR Proa (`cargo run -- --export-pages dist`) beserta aset `./static/`.
+- Mengompilasi bundle WebAssembly via `wasm-pack build wasm-playground --target web --release --out-dir ../dist/pkg`.
+- Mempublikasikan hasilnya ke URL GitHub Pages (`https://lugata.github.io/doc-template-engine-demo/`).
+
+> **Catatan:** Mode GitHub Pages menjalankan seluruh antarmuka Playground, Editor Visual, pratinjau PDF, upload/download file, dan `DOCX Merge` secara lokal di browser lewat WebAssembly. Jika Anda ingin memanggil **HTTP API eksternal** lewat Postman atau `curl` (`POST /api/generate`, `POST /api/render-upload`), jalankan server Proa secara lokal (`cargo run`) atau di penyedia container/VM Rust.
+
 ## Daftar Endpoint HTTP
 
 | Metode | Path | Fungsi |
@@ -518,6 +539,13 @@ DocTemplateEngineDemo/
 ├── Cargo.toml                  # Konfigurasi paket dan dependensi crate
 ├── proa.config.rs              # Konfigurasi proyek Proa
 ├── proa.lock.json              # Lockfile komponen Proa
+├── .github/
+│   └── workflows/
+│       └── pages.yml           # Workflow GitHub Actions untuk build WASM & deploy GitHub Pages
+├── wasm-playground/
+│   ├── Cargo.toml              # Crate companion wasm32-unknown-unknown (doc-template-engine WASM)
+│   └── src/
+│       └── lib.rs              # Ekspos API #[wasm_bindgen] untuk berjalan penuh di GitHub Pages
 ├── postman/
 │   └── DocTemplateEngineDemo.postman_collection.json # Koleksi Postman v2.1 siap import
 ├── data/
@@ -525,6 +553,7 @@ DocTemplateEngineDemo/
 ├── public/
 │   ├── styles.css              # Stylesheet Office Ribbon, grid, tema terang & gelap
 │   ├── visual_editors.js       # Editor visual Word (Writer) & Excel (Calc) + OOXML parser
+│   ├── wasm_adapter.js         # Interceptor fetch /api/* ke modul WASM khusus mode GitHub Pages
 │   └── playground.js           # Logika interaktif tab, Ribbon, upload, download, dan pratinjau
 └── src/
     ├── main.rs                 # Entrypoint Tokio & Proa server
