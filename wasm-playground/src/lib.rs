@@ -500,6 +500,17 @@ pub fn wasm_render_upload(req_json: &str) -> String {
             }
         } else {
             for att in &attachments {
+                let att_ext = Path::new(&att.filename)
+                    .extension()
+                    .and_then(|s| s.to_str())
+                    .map(|s| s.to_ascii_lowercase())
+                    .unwrap_or_default();
+                if att_ext != "docx" {
+                    return err_envelope(
+                        400,
+                        &format!("Lampiran '{}' harus berformat .docx.", sanitize_filename(&att.filename)),
+                    );
+                }
                 let att_bytes = match decode_base64(&att.file_base64) {
                     Ok(v) => v,
                     Err(e) => return err_envelope(400, &e),
